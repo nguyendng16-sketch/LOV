@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LOV❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #1e0b0f 0%, #2d1a1f 100%);
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 215, 215, 0.08) 0%, transparent 30%),
+                radial-gradient(circle at 90% 70%, rgba(255, 182, 193, 0.08) 0%, transparent 35%),
+                radial-gradient(circle at 30% 80%, rgba(255, 200, 200, 0.06) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .floating-petal {
+            position: fixed;
+            font-size: 1.1rem;
+            color: rgba(255, 220, 230, 0.4);
+            pointer-events: none;
+            z-index: 1;
+            animation: petalFloat 10s linear infinite;
+            text-shadow: 0 0 10px rgba(255, 140, 170, 0.3);
+        }
+
+        @keyframes petalFloat {
+            0% {
+                transform: translateY(0) rotate(0deg) translateX(0);
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(180deg) translateX(30px);
+                opacity: 0;
+            }
+        }
+
+        .letter-wrapper {
+            max-width: 750px;
+            width: 100%;
+            position: relative;
+            z-index: 50;
+            filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.5));
+        }
+
+        .letter {
+            background: #fffcf7;
+            background-image: 
+                linear-gradient(#fff5eb 1px, transparent 1px),
+                linear-gradient(to right, #ffeae0 1px, transparent 1px);
+            background-size: 30px 30px;
+            border-radius: 32px 32px 32px 32px;
+            padding: 2.8rem 2.2rem;
+            position: relative;
+            border: 1px solid rgba(255, 230, 210, 0.7);
+            box-shadow: 
+                inset 0 0 50px rgba(255, 230, 220, 0.5),
+                0 15px 0 #c0837a,
+                0 25px 40px rgba(0,0,0,0.4);
+            transform: rotate(0.5deg);
+            transition: transform 0.3s ease;
+        }
+
+        .letter:hover {
+            transform: rotate(0deg) scale(1.002);
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: -20px;
+            right: 40px;
+            width: 85px;
+            height: 85px;
+            background: radial-gradient(circle at 30% 30%, #fde2b1, #c98a6b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid #ffeedd;
+            box-shadow: 
+                0 10px 0 #8b5a4b,
+                0 15px 25px rgba(60, 30, 20, 0.5);
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+            z-index: 100;
+        }
+
+        .wax-seal i {
+            font-size: 2.8rem;
+            color: #ffefd2;
+            text-shadow: 2px 5px 0 rgba(120, 60, 30, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .wax-seal:hover {
+            transform: scale(1.08) translateY(-5px);
+            box-shadow: 0 12px 0 #6e453a, 0 20px 35px rgba(0,0,0,0.4);
+        }
+
+        .wax-seal:hover i {
+            transform: scale(0.95);
+        }
+
+        .ribbon {
+            position: absolute;
+            top: 30px;
+            left: -10px;
+            width: 25px;
+            height: 120px;
+            background: linear-gradient(145deg, #e8b4b4, #c88080);
+            border-radius: 30px;
+            transform: rotate(-15deg);
+            box-shadow: inset -2px -2px 10px #9e6b6b, inset 2px 2px 10px #ffdddd;
+            border: 1px solid #ffd2d2;
+            z-index: 90;
+        }
+
+        .ribbon::after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: -10px;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(145deg, #e8b4b4, #c88080);
+            border-radius: 50%;
+            box-shadow: inset -2px -2px 8px #9e6b6b;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #fff2e7, #ffe1d0);
+            clip-path: polygon(0 0, 100% 0, 50% 25%);
+            border-radius: 32px 32px 0 0;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .letter-header {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #ffc9c9;
+            padding-bottom: 20px;
+        }
+
+        .date {
+            font-family: 'Dancing Script', cursive;
+            color: #a06b6b;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .to {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #7a4a4a;
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 2px 2px 0 #ffe6e6;
+        }
+
+        .heart-divider {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 15px 0;
+            color: #d68b8b;
+            font-size: 1.1rem;
+        }
+
+        .message-body {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 500;
+            color: #362222;
+            line-height: 2.1;
+            font-size: 1.2rem;
+            letter-spacing: 0.4px;
+            background: rgba(255, 250, 245, 0.7);
+            padding: 20px 25px;
+            border-radius: 40px 12px 40px 12px;
+            box-shadow: inset 0 0 30px rgba(255, 215, 205, 0.5);
+            border: 2px dashed #ffb4b4;
+            margin: 25px 0;
+            white-space: pre-line;
+        }
+
+        .message-body i {
+            color: #c76262;
+            margin: 0 6px;
+        }
+
+        .signature-area {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            margin-top: 35px;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #8f5151;
+            font-weight: 700;
+            text-shadow: 1px 1px 0 white;
+            border-bottom: 2px solid #ffadad;
+            padding-bottom: 5px;
+            margin-bottom: 5px;
+        }
+
+        .stamp {
+            margin-top: 10px;
+            font-size: 1.8rem;
+            color: rgba(200, 120, 110, 0.6);
+            border: 3px solid #cf9696;
+            padding: 8px 22px;
+            border-radius: 50px;
+            transform: rotate(5deg);
+            background: #fff2e9;
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .interaction-box {
+            background: #fff2ed;
+            border-radius: 60px 60px 30px 30px;
+            padding: 25px;
+            margin-top: 35px;
+            border: 3px solid white;
+            box-shadow: inset 0 0 0 2px #ffd9d9, 0 12px 0 #b38b8b;
+            text-align: center;
+        }
+
+        .question {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #6e3b3b;
+            font-family: 'Dancing Script', cursive;
+            margin-bottom: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            padding: 14px 36px;
+            border-radius: 100px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            transition: 0.2s all;
+            cursor: pointer;
+            border: 3px solid white;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .btn-yes {
+            background: #ffb7b7;
+            color: #401010;
+            box-shadow: 0 10px 0 #ac6f6f, 0 6px 20px rgba(255, 100, 100, 0.4);
+        }
+
+        .btn-yes:hover {
+            background: #ffa3a3;
+            transform: translateY(-4px);
+            box-shadow: 0 14px 0 #8e5a5a, 0 10px 30px #ff8d8d;
+        }
+
+        .btn-no {
+            background: #ffe4e1;
+            color: #543c3c;
+            box-shadow: 0 8px 0 #b48a8a;
+            border: 3px solid #ffe8e8;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-no:hover {
+            background: #ffdad7;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 0 #9e7979;
+        }
+
+        .reply-message {
+            margin-top: 30px;
+            padding: 20px;
+            font-size: 1.7rem;
+            font-family: 'Dancing Script', cursive;
+            background: #fff3f0;
+            border-radius: 80px;
+            border: 4px solid white;
+            color: #7a4040;
+            font-weight: 700;
+            box-shadow: 0 6px 0 #cfadad;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .opened .wax-seal {
+            opacity: 0.9;
+            top: -25px;
+            background: radial-gradient(circle at 30% 30%, #f8d9a8, #b3765c);
+        }
+
+        .photo-corner {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            border: 4px solid #ffd7d7;
+            border-radius: 15px;
+            transform: rotate(-10deg);
+            background: linear-gradient(145deg, #ffe8d0, #ffd2be);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a56565;
+            font-size: 2rem;
+            box-shadow: 0 6px 0 #b48d8d;
+        }
+
+        .small-note {
+            font-size: 0.9rem;
+            color: #9f7a7a;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        .letter-content {
+            opacity: 1;
+            transition: 0.4s;
+        }
+
+        .bg-text {
+            position: fixed;
+            bottom: 10px;
+            right: 20px;
+            color: rgba(255, 200, 200, 0.2);
+            font-size: 4rem;
+            font-family: 'Dancing Script', cursive;
+            transform: rotate(-10deg);
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-text">♡ Love ♡</div>
+
+    <div class="letter-wrapper">
+        <div class="letter" id="letter">
+            <div class="ribbon"></div>
+            <div class="envelope-flap"></div>
+            
+            <div class="wax-seal" id="seal">
+                <i class="fas fa-heart"></i>
+            </div>
+
+            <div id="letterContent">
+                <div class="letter-header">
+                    <span class="to">Gửi Cậu người tớ thầm thích,</span>
+                    <span class="date"><i class="far fa-calendar-alt"></i> 15.02.2026</span>
+                </div>
+
+                <div class="heart-divider">
+                    <i class="fas fa-heart"></i> <i class="fas fa-heart"></i> <i class="fas fa-heart"></i>
+                </div>
+
+                <div class="message-body">
+                    <i class="fas fa-feather"></i> 
+                    Tớ đã định giữ cảm xúc này cho riêng mình rất lâu rồi.
+     từ những lần nói chuyện vu vơ, những lúc Cậu cười… Tớ nhận ra tim mình không còn bình thường nữa.
+     Tớ không dám hứa điều gì lớn lao, chỉ biết là ở cạnh Cậu, Tớ thấy rất yên tâm.
+     hôm nay Tớ lấy hết can đảm để nói… Tớ thích Cậu.
+  nếu Cậu cũng có  cảm xúc giống Tớ, cho Tớ cơ hội được bước cạnh Cậu nha
+                    
+                    <i class="fas fa-star"></i>  Cậu có nhận không? 
+                    <i class="fas fa-star"></i>  Có cho Tùng cơ hội được cùng sát cánh bên Ngân không
+                </div>
+
+                <div class="signature-area">
+                    <div class="signature">Tùng rất muốn trở thành người yêu của Ngân</div>
+                    <div class="stamp">
+                        <i class="fas fa-envelope"></i> I <i class="fas fa-heart" style="color: #c44f4f;"></i> U
+                    </div>
+                </div>
+
+                <div class="photo-corner">
+                    <i class="fas fa-camera-retro"></i>
+                </div>
+
+                <div class="interaction-box">
+                    <div class="question">
+                        Gửi kiều Ngân mong Cậu nhận lấy tấm chân tình của Tớ
+                    </div>
+                    <div class="button-group">
+                        <button class="btn btn-yes" id="btnYes">
+                            <i class="fas fa-check-circle"></i> Có chứ
+                        </button>
+                        <button class="btn btn-no" id="btnNo">
+                            <i class="fas fa-heart-broken"></i> Hmm...
+                        </button>
+                    </div>
+                    <div id="replyMessage" class="reply-message hidden"></div>
+                    <div class="small-note">
+                        <i class="fas fa-ribbon"></i> Tớ sẽ chờ câu trả lời của Cậu
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const seal = document.getElementById('seal');
+            const letter = document.getElementById('letter');
+            const letterContent = document.getElementById('letterContent');
+            const btnYes = document.getElementById('btnYes');
+            const btnNo = document.getElementById('btnNo');
+            const replyDiv = document.getElementById('replyMessage');
+
+            let isOpened = false;
+
+            function createPetal() {
+                const petal = document.createElement('div');
+                petal.classList.add('floating-petal');
+                const petals = ['🌸', '🌹', '🌷', '🌺', '🌸', '🌼', '🌸'];
+                petal.innerHTML = petals[Math.floor(Math.random() * petals.length)];
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.top = '100%';
+                petal.style.fontSize = (Math.random() * 25 + 18) + 'px';
+                petal.style.animationDuration = (Math.random() * 7 + 9) + 's';
+                petal.style.opacity = Math.random() * 0.3 + 0.2;
+                document.body.appendChild(petal);
+                setTimeout(() => petal.remove(), 15000);
+            }
+
+            for(let i = 0; i < 12; i++) {
+                setTimeout(() => createPetal(), i * 180);
+            }
+            setInterval(createPetal, 600);
+
+            function openLetter() {
+                if(isOpened) return;
+                isOpened = true;
+                letter.classList.add('opened');
+                seal.style.top = '-25px';
+                seal.style.background = 'radial-gradient(circle at 30% 30%, #f3d49b, #a5715a)';
+                seal.innerHTML = '<i class="fas fa-check"></i>';
+                
+                for(let i = 0; i < 20; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.className = 'floating-petal';
+                        heart.innerHTML = '💗';
+                        heart.style.left = Math.random() * 100 + '%';
+                        heart.style.animationDuration = '4s';
+                        heart.style.fontSize = '25px';
+                        heart.style.color = '#ffa0a0';
+                        document.body.appendChild(heart);
+                        setTimeout(() => heart.remove(), 4000);
+                    }, i * 30);
+                }
+            }
+
+            seal.addEventListener('click', openLetter);
+
+            function requireOpen(e) {
+                if(!isOpened) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    seal.style.transform = 'scale(1.2)';
+                    setTimeout(() => seal.style.transform = '', 300);
+                    const tooltip = document.createElement('div');
+                    tooltip.style.position = 'absolute';
+                    tooltip.style.background = '#7a4a4a';
+                    tooltip.style.color = 'white';
+                    tooltip.style.padding = '8px 18px';
+                    tooltip.style.borderRadius = '50px';
+                    tooltip.style.top = '-80px';
+                    tooltip.style.right = '0';
+                    tooltip.style.fontSize = '1rem';
+                    tooltip.innerText = 'Ấn vào tem để mở thư ✨';
+                    seal.appendChild(tooltip);
+                    setTimeout(() => tooltip.remove(), 1500);
+                    return false;
+                }
+                return true;
+            }
+
+            btnYes.addEventListener('click', function(e) {
+                if(!requireOpen(e)) return;
+                
+                const happy = [
+                    'Tớ biết mà Ngân cũng có tình cảm với Tớ ',
+                    'Cảm ơn Ngâm vì đã chọn Tùng! Mình yêu nhau nhé! 💘',
+                    'Tớ hứa sẽ không bao giờ làm Ngân phải buồn ',
+                    'Tớ hứa sẽ khiến Ngân cười mỗi ngày! 💞',
+                    'Vậy là mình thuộc về nhau rồi… 💗'
+                ];
+                replyDiv.classList.remove('hidden');
+                replyDiv.innerHTML = '💌 ' + happy[Math.floor(Math.random() * happy.length)] + ' 💌';
+                replyDiv.style.background = '#ffe6f0';
+                
+                for(let i = 0; i < 25; i++) {
+                    setTimeout(() => {
+                        const h = document.createElement('div');
+                        h.className = 'floating-petal';
+                        h.innerHTML = '💖';
+                        h.style.left = Math.random() * 100 + '%';
+                        h.style.color = '#ff85a2';
+                        h.style.fontSize = '28px';
+                        h.style.animationDuration = '3.5s';
+                        document.body.appendChild(h);
+                        setTimeout(() => h.remove(), 3500);
+                    }, i * 20);
+                }
+
+                btnYes.innerHTML = '<i class="fas fa-heart"></i> Yêu em!';
+                btnYes.disabled = true;
+                btnNo.innerHTML = '<i class="fas fa-smile"></i> Yêu Tớ nhé?';
+                btnNo.disabled = true;
+                btnNo.style.background = '#ffe0e5';
+            });
+
+            btnNo.addEventListener('click', function(e) {
+                if(!requireOpen(e)) return;
+
+                const cuteNo = [
+                    'Ngân ơi, ấn nhầm nút rồi! Thử lại nha 👉👈',
+                    'Tớ chờ được mà… bao lâu cũng được 🥺',
+                    'Hay là Ngân chưa đọc kỹ thư? Tùng viết cả trái tim đấy 📖💗',
+                    'Nút này hư rồi, để Tùng sửa cho ❤️‍🩹',
+                    'Tim Tùng vừa rơi mất 1 nhịp… nhưng vẫn chờ Ngân ✨'
+                ];
+                replyDiv.classList.remove('hidden');
+                replyDiv.innerHTML = '🌸 ' + cuteNo[Math.floor(Math.random() * cuteNo.length)] + ' 🌸';
+                replyDiv.style.background = '#fff5ec';
+                
+                for(let i = 0; i < 8; i++) {
+                    setTimeout(createPetal, i * 70);
+                }
+
+                setTimeout(() => {
+                    if(!btnYes.disabled) {
+                        replyDiv.classList.add('hidden');
+                    }
+                }, 2800);
+            });
+
+            window.addEventListener('load', () => {
+                for(let i = 0; i < 15; i++) {
+                    setTimeout(createPetal, i * 60);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
